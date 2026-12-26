@@ -1,0 +1,70 @@
+Test ID,Question,Answer,Forecast file,Numbers right?,Hedge right?,Mark,Location,Latitude,Longitude,Tool,Version
+20261226_212522_018848,What is the forecast waveheight off chennai,"**English:**
+
+**Offshore Chennai (Latitude: 13.08, Longitude: 80.45)**  
+**Forecast Period:** 27 December 2026, 02:00 to 29 December 2026, 01:00 (Asia/Kolkata)
+
+* **Overall Wave Height:** Ranges between **0.7 metres** and **1.06 metres**.
+* **27 December 2026:** Wave height starts at **0.82 metres** at 02:00, gradually decreases to a low of **0.7 metres** between 13:00 and 18:00, and rises slightly to **0.76 metres** by 23:00.
+* **28 December 2026:** Waves start at **0.78 metres** at 00:00 and rise steadily throughout the day, reaching **1.0 metre** by 17:00 and **1.06 metres** by 22:00.
+* **29 December 2026:** Wave height remains at **1.06 metres** from 00:00 to 01:00.
+
+*(Note: Sea conditions can change. This data does not guarantee safety or suggest sailing routes.)*
+
+---
+
+**தமிழ் (Tamil):**
+
+**சென்னை கடல் பகுதி (அட்சரேகை: 13.08, தீர்க்கரேகை: 80.45)**  
+**முன்னறிவிப்பு காலம்:** 27 டிசம்பர் 2026, அதிகாலை 02:00 முதல் 29 டிசம்பர் 2026, அதிகாலை 01:00 வரை
+
+* **ஒட்டுமொத்த அலை உயரம்:** **0.7 மீட்டர்** முதல் **1.06 மீட்டர்** வரை இருக்கும்.
+* **27 டிசம்பர் 2026:** அதிகாலை 02:00 மணிக்கு அலை உயரம் **0.82 மீட்டராக** தொடங்கி, மதியம் 13:00 முதல் மாலை 18:00 மணி வரை மிகக் குறைவாக **0.7 மீட்டராக** இருக்கும். இரவு 23:00 மணிக்கு **0.76 மீட்டராக** உயரும்.
+* **28 டிசம்பர் 2026:** நள்ளிரவு 00:00 மணிக்கு **0.78 மீட்டராக** தொடங்கி நாள் முழுவதும் படிப்படியாக உயர்ந்து, மாலை 17:00 மணிக்கு **1.0 மீட்டரையும்**, இரவு 22:00 மணிக்கு **1.06 மீட்டரையும்** எட்டும்.
+* **29 டிசம்பர் 2026:** நள்ளிரவு 00:00 மணி முதல் அதிகாலை 01:00 மணி வரை அலை உயரம் **1.06 மீட்டராக** நீடிக்கும்.
+
+*(குறிப்பு: கடல் சூழல் மாறக்கூடும். இத்தகவல் பாதுகாப்பிற்கான உத்தரவாதம் அல்ல, படகு பயண வழிகாட்டுதலும் அல்ல.)*
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_212522_018848.csv,,,
+20261226_212653_597779,When is the Maximum Waveheight forecast,"**English:**
+
+Based on the forecast for Offshore Chennai, the maximum wave height is **1.06 metres**. 
+
+This maximum wave height is forecast to occur at the following times:
+* **28 December 2026 at 22:00 (10:00 PM)**
+* **28 December 2026 at 23:00 (11:00 PM)**
+* **29 December 2026 at 00:00 (12:00 Midnight)**
+* **29 December 2026 at 01:00 (01:00 AM)**
+
+---
+
+**தமிழ்:**
+
+சென்னை கடற்பகுதிக்கான முன்னறிவிப்பின்படி, அதிகபட்ச அலை உயரம் **1.06 மீட்டர்** ஆகும்.
+
+இந்த அதிகபட்ச அலை உயரம் கீழ்க்கண்ட நேரங்களில் எதிர்பார்க்கப்படுகிறது:
+* **28 டிசம்பர் 2026, இரவு 22:00 (10:00 PM)**
+* **28 டிசம்பர் 2026, இரவு 23:00 (11:00 PM)**
+* **29 டிசம்பர் 2026, நள்ளிரவு 00:00 (12:00 AM)**
+* **29 டிசம்பர் 2026, அதிகாலை 01:00 (01:00 AM)**
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_212653_597779.csv,,,
+20261226_212933_923837,Compare Waveheight of 6AM and 6PM on 28th dec ,"**English:**
+
+For Offshore Chennai on 28 December 2026:
+* **6:00 AM (06:00):** The wave height is forecast to be **0.88 metres**.
+* **6:00 PM (18:00):** The wave height is forecast to be **1.02 metres**.
+
+**Comparison:** The wave height is higher in the evening at 6:00 PM (1.02 metres) compared to the morning at 6:00 AM (0.88 metres), showing an increase of 0.14 metres.
+
+---
+
+**தமிழ்:**
+
+சென்னை கடல் பகுதியில் 2026 டிசம்பர் 28 நிலவரம்:
+* **காலை 6:00 மணிக்கு (06:00):** எதிர்பார்க்கப்படும் அலை உயரம் **0.88 மீட்டர்**.
+* **மாலை 6:00 மணிக்கு (18:00):** எதிர்பார்க்கப்படும் அலை உயரம் **1.02 மீட்டர்**.
+
+**ஒப்பீடு:** காலை 6:00 மணியை விட (0.88 மீட்டர்), மாலை 6:00 மணிக்கு அலை உயரம் அதிகமாக (1.02 மீட்டர்) இருக்கும் (0.14 மீட்டர் உயர்வு).
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_212933_923837.csv,,,

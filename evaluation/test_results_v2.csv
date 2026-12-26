@@ -1,0 +1,14 @@
+Test ID,Question,Answer,Forecast file,Numbers right?,Hedge right?,Mark,Location,Latitude,Longitude,Tool,Version
+20261226_213736_622056,Whats the temperature currently,"**English:**
+Based on the earliest available forecast data for Puducherry offshore coordinates (Latitude 11.94, Longitude 80.0), on **2026-12-27 at 02:00**, the sea surface temperature is **27.2 °C**. 
+
+*(Note: This data is specific to these coordinates and limited to the available forecast period).*
+
+---
+
+**தமிழ்:**
+புதுச்சேரி கடல் பகுதிக்குக் (அட்சரேகை 11.94, தீர்க்கரேகை 80.0) கொடுக்கப்பட்டுள்ள முன்னறிவிப்பின் தொடக்க நேரமான **2026-12-27 அன்று அதிகாலை 02:00** மணிக்கு, கடல் மேற்பரப்பு வெப்பநிலை **27.2 °C** (செல்சியஸ்) ஆக உள்ளது.
+
+*(குறிப்பு: இந்தத் தகவல் கொடுக்கப்பட்டுள்ள குறிப்பிட்ட கடல் பகுதி மற்றும் முன்னறிவிப்பு காலத்திற்கு மட்டுமே பொருந்தும்).*
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_213736_622056.csv,,,,Puducherry,11.94,80.0,Open-Meteo Marine API,1.1
