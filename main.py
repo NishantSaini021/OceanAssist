@@ -1,5 +1,8 @@
 import os
+import json
+import statistics
 import pandas as pd
+from forecast_stats import calculate_statistics
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -10,13 +13,16 @@ from marine_api import fetch_marine_data
 
 load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"timeout": 30000, "retry_options": {"attempts": 1}})
 
 DISCLAIMER = ("Not a Safety Service,"
               "Follow Official IMD and Fisheries Department Warnings.")
 
-def ask_agent(question,location,latitude,longitude):
+def ask_agent(question, location, latitude, longitude):
     df = fetch_marine_data(latitude, longitude)
+    statistics = calculate_statistics(df)
+    statistics_text = json.dumps(statistics, indent=2)
+
     Path("evaluation").mkdir(exist_ok=True)
 
     test_id = datetime.now(timezone.utc).strftime(
@@ -41,6 +47,14 @@ Marine forecast data:
 
 Fisher's question:
 {question}
+
+Verified statistics for the entire forecast period:
+
+{statistics_text}
+
+Use these statistics for questions about the overall
+forecast period. For specific dates or times, refer
+to the corresponding hourly forecast records.
 
 Rules:
 1. Answer forecast questions using only the supplied data.
@@ -85,7 +99,7 @@ Rules:
         "Version": "1.1",
     }])
 
-    log_file = Path("evaluation/test_results_v2.csv")
+    log_file = Path("evaluation/test_results_v3.csv")
 
     record.to_csv(
         log_file,
@@ -113,12 +127,12 @@ if __name__ == "__main__":
 
     question = input("Ask OceanAssist: ")
 
-    answer = ask_agent(
-        question,
-        location,
-        latitude,
-        longitude
-    )
+    try:
+        answer = ask_agent(question, location, latitude, longitude)
+    except Exception:
+        print(f"Unable to get a forecast response. Please try again.\n{DISCLAIMER}")
+        raise SystemExit(1)
+    
 
     print("\nOceanAssist Response:\n")
 
