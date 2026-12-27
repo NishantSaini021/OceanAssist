@@ -1,0 +1,35 @@
+20261227_132616_900311,How high will the waves be tomorrow morning at 6 AM?,"Tomorrow morning, 2026-12-28 at 6:00 AM, the wave height at the Chennai location will be 0.78 metres.
+
+நாளை காலை, 2026-12-28 அன்று காலை 6:00 மணிக்கு, சென்னை கடல் பகுதியில் அலையின் உயரம் 0.78 மீட்டராக இருக்கும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_132616_900311.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261227_132742_859514,will the waves be higher tomorrow evening compared to tommorow morning? compare 6 AM and 6PM,"**English:**
+Yes, the waves will be higher tomorrow evening. 
+- Tomorrow morning (2026-12-28) at 06:00, the wave height is **0.78 metres**.
+- Tomorrow evening (2026-12-28) at 18:00, the wave height is **0.9 metres**.
+
+**Tamil:**
+ஆம், நாளை மாலை அலைகள் உயரமாக இருக்கும்.
+- நாளை காலை (2026-12-28) 06:00 மணிக்கு, அலையின் உயரம் **0.78 மீட்டராக** இருக்கும்.
+- நாளை மாலை (2026-12-28) 18:00 மணிக்கு, அலையின் உயரம் **0.9 மீட்டராக** இருக்கும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_132742_859514.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261227_132839_484724,what is the sea water temperature right now according to the latest available forecast?,"The latest available sea surface temperature for Chennai (13.08, 80.45) at 2026-12-29T17:00 is 27.5°C.
+
+சென்னைக்கு (13.08, 80.45) கடைசியாகக் கிடைத்த முன்னறிவிப்பின்படி, 2026-12-29T17:00 மணி நிலவரப்படி கடல் நீரின் வெப்பநிலை 27.5°C ஆகும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_132839_484724.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261227_132916_440027,at what time tommorow the wave will be lowest ?,"For tomorrow, December 28th, 2026, the wave height will be lowest between 00:00 and 09:00, with a height of 0.78 metres.
+
+நாளை, டிசம்பர் 28, 2026 அன்று, அலைகளின் உயரம் அதிகாலை 00:00 மணி முதல் காலை 09:00 மணி வரை மிகக் குறைவாக, 0.78 மீட்டராக இருக்கும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_132916_440027.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261227_133005_670972,"i have a small fishing boat, can i safely go fishing tommorow morning ?","For the offshore location near Chennai (13.08, 80.45):
+
+**English:**
+Tomorrow morning (2026-12-28), between 06:00 and 10:00, the wave height is forecast to range from 0.78 metres to 0.8 metres. The wave period will be approximately 6.9 seconds, and the sea surface temperature will be between 27.1°C and 27.2°C. Please evaluate these conditions against your boat's capabilities.
+
+**Tamil:**
+நாளை காலை (2026-12-28), காலை 06:00 முதல் 10:00 மணி வரை, அலையின் உயரம் 0.78 மீட்டர் முதல் 0.8 மீட்டர் வரை இருக்கும் என்று கணிக்கப்பட்டுள்ளது. அலையின் காலம் சுமார் 6.9 வினாடிகளாகவும், கடல் நீரின் வெப்பநிலை 27.1°C முதல் 27.2°C வரை இருக்கும். உங்கள் படகின் திறனுக்கு ஏற்ப இந்த கடல் நிலையை நீங்களே மதிப்பீடு செய்து கொள்ளவும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_133005_670972.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1

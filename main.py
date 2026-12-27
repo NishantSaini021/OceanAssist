@@ -5,6 +5,7 @@ import pandas as pd
 from forecast_stats import calculate_statistics
 from pathlib import Path
 from datetime import datetime, timezone
+from google.genai import errors
 
 from dotenv import load_dotenv
 from google import genai
@@ -73,13 +74,19 @@ Rules:
     based on this limited data.
 13. Interpret today and tomorrow relative to the first
     forecast timestamp in the supplied data.
-
 14. Treat missing or null forecast values as unavailable.
     Never invent replacement values.
+15. Preserve the precision of supplied numerical values.
+16. Do not add unrelated forecast information.
+17. When refusing an unsupported question, briefly explain
+    why the necessary information is unavailable.
+18. Never encourage departure or suggest that sea conditions
+    are safe for fishing.
+19. Keep both English and Tamil answers concise.
 """
 
     response = client.models.generate_content(
-        model="gemini-3.8-flash",
+        model="gemini-3.1-flash-lite",
         contents=prompt
     )
     answer = f"{response.text}\n\n{DISCLAIMER}"
@@ -99,7 +106,7 @@ Rules:
         "Version": "1.1",
     }])
 
-    log_file = Path("evaluation/test_results_v3.csv")
+    log_file = Path("evaluation/test_results_user3.csv")
 
     record.to_csv(
         log_file,
@@ -129,11 +136,14 @@ if __name__ == "__main__":
 
     try:
         answer = ask_agent(question, location, latitude, longitude)
-    except Exception:
-        print(f"Unable to get a forecast response. Please try again.\n{DISCLAIMER}")
-        raise SystemExit(1)
+    except errors.ServerError as e:
+        print("Gemini server error:", e.code)
+        print("The AI service is temporarily unavailable.")
+        print(DISCLAIMER)
+    except errors.ClientError as e:
+        print("Gemini request error:", e.code)
+        print(DISCLAIMER)
     
-
-    print("\nOceanAssist Response:\n")
-
-    print(answer)
+    else:
+        print("\nOceanAssist Response:\n")
+        print(answer)

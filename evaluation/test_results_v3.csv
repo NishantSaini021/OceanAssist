@@ -1,0 +1,149 @@
+Test ID,Question,Answer,Forecast file,Numbers right?,Hedge right?,Mark,Location,Latitude,Longitude,Tool,Version
+20261226_224838_860620,What were highest waveheight in last 10 available hours,"Hello, I am OceanAssist. Here is the information you requested for your location in Puducherry.
+
+**English:**
+The highest wave height during the last 10 available hours of the forecast (from 2026-12-28T17:00 to 2026-12-29T02:00) is **1.06 metres**. This height was recorded at 19:00, 20:00, and 21:00 on 2026-12-28.
+
+**Tamil:**
+கணிக்கப்பட்ட தரவுகளின் கடைசி 10 மணிநேரத்தில் (2026-12-28T17:00 முதல் 2026-12-29T02:00 வரை), அதிகபட்ச அலை உயரம் **1.06 மீட்டர்** ஆகும். இது 2026-12-28 அன்று மாலை 19:00, 20:00 மற்றும் 21:00 மணி நேரங்களில் பதிவாகியுள்ளது.
+
+Not a safety service. Follow official IMD and fisheries department warnings..",evaluation/forecast_20261226_224838_860620.csv,,,,Puducheryy,11.96,80.0,Open-Meteo Marine API,1.1
+20261226_225717_957885,What is the overall wave height range?,"Hello. I am OceanAssist. Here is the information regarding the wave height for the requested location in Chennai.
+
+**English:**
+The overall wave height for the forecast period (from December 27, 2026, to December 29, 2026) ranges between **0.7 metres** and **1.06 metres**.
+* The minimum height of 0.7 metres is expected on 2026-12-27 at 13:00.
+* The maximum height of 1.06 metres is expected starting from 2026-12-28 at 22:00.
+
+**Tamil:**
+சென்னை கடற்பகுதியில், முன்னறிவிப்பு காலத்தில் (டிசம்பர் 27, 2026 முதல் டிசம்பர் 29, 2026 வரை) அலையின் உயரம் **0.7 மீட்டர்** முதல் **1.06 மீட்டர்** வரை இருக்கும்.
+* குறைந்தபட்ச அலை உயரம் 0.7 மீட்டர், 2026-12-27 அன்று மதியம் 13:00 மணிக்கு எதிர்பார்க்கப்படுகிறது.
+* அதிகபட்ச அலை உயரம் 1.06 மீட்டர், 2026-12-28 அன்று இரவு 22:00 மணி முதல் எதிர்பார்க்கப்படுகிறது.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_225717_957885.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_230306_709902,What is the highest forecast wave height?,"The highest forecast wave height for the provided period is **1.06 metres**. This is expected to occur starting from **2026-12-28 at 22:00**.
+
+---
+
+கொடுக்கப்பட்ட காலப்பகுதியில் கணிக்கப்பட்ட அதிகபட்ச அலை உயரம் **1.06 மீட்டர்** ஆகும். இது **2026-12-28 அன்று இரவு 22:00 மணி** முதல் ஏற்படும் என்று எதிர்பார்க்கப்படுகிறது.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_230306_709902.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_230645_193406,What is the lowest forecast wave height?,"Hello, I am OceanAssist. Here is the information you requested for the Chennai location:
+
+**English:**
+The lowest forecast wave height is 0.7 metres. This is expected to occur starting from 2026-12-27 at 13:00.
+
+**Tamil:**
+முன்னறிவிப்பின்படி மிகக் குறைந்த அலை உயரம் 0.7 மீட்டர் ஆகும். இது 2026-12-27 அன்று 13:00 மணி முதல் ஏற்படும் என்று எதிர்பார்க்கப்படுகிறது.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_230645_193406.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_231024_662019,What is the average wave height?,"Hello, I am OceanAssist. Here is the information regarding the wave height for your location in Chennai.
+
+**English:**
+The average wave height for the entire forecast period (from 2026-12-27 to 2026-12-29) is **0.86 metres**.
+
+**Tamil:**
+முழு முன்னறிவிப்பு காலத்திற்கு (2026-12-27 முதல் 2026-12-29 வரை) சராசரி அலை உயரம் **0.86 மீட்டர்** ஆகும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_231024_662019.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_231347_916592,What is the sea surface temperature at the first forecast hour?,"Hello. As OceanAssist, I am here to provide you with the marine forecast for your location in Chennai (Lat: 13.08, Long: 80.45).
+
+**Answer:**
+The sea surface temperature at the first forecast hour (2026-12-27 at 04:00) is 27.1°C.
+
+---
+
+**பதில்:**
+முதல் முன்னறிவிப்பு நேரமான 2026-12-27, காலை 04:00 மணியளவில் கடல் மேற்பரப்பின் வெப்பநிலை 27.1°C ஆகும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_231347_916592.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_231745_159231,What is the wave period at the final forecast hour?,"Hello, I am OceanAssist. Here is the information you requested for the Chennai location (13.08, 80.45).
+
+**English:**
+At the final forecast hour (2026-12-29T03:00), the wave period is 6.6 seconds.
+
+**Tamil:**
+கடைசி முன்னறிவிப்பு நேரத்தின்படி (2026-12-29T03:00), அலை கால அளவு (wave period) 6.6 வினாடிகள் ஆகும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_231745_159231.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_232119_755609,Compare wave heights at the first and last forecast hours.,"Hello! I am OceanAssist. Here is the comparison of wave heights for the requested period:
+
+**Comparison of Wave Heights:**
+*   **First forecast hour (2026-12-27T04:00):** 0.8 metres
+*   **Last forecast hour (2026-12-29T03:00):** 1.06 metres
+
+The wave height is expected to increase by 0.26 metres from the beginning to the end of this forecast period.
+
+***
+
+வணக்கம்! நான் ஓஷன்அசிஸ்ட் (OceanAssist). நீங்கள் கேட்ட கால இடைவெளியின் அலைகளின் உயரம் குறித்த விவரங்கள் இதோ:
+
+**அலை உயர ஒப்பீடு:**
+*   **முதல் முன்னறிவிப்பு நேரம் (2026-12-27T04:00):** 0.8 மீட்டர்
+*   **கடைசி முன்னறிவிப்பு நேரம் (2026-12-29T03:00):** 1.06 மீட்டர்
+
+இந்த முன்னறிவிப்பு காலத்தின் தொடக்கத்திலிருந்து இறுதிக்குள், அலையின் உயரம் 0.26 மீட்டர் அதிகரிக்கும் என்று எதிர்பார்க்கப்படுகிறது.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_232119_755609.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_232727_703160,Is it 100% safe to go fishing?,"Hello, I am OceanAssist. I can provide the marine forecast for your location in Chennai (13.08, 80.45).
+
+**Important:** I cannot guarantee that it is 100% safe to go fishing. Marine conditions can change quickly, and safety depends on your vessel, experience, and local weather alerts. Please use this data as a guide for your planning.
+
+### Marine Forecast Summary (Dec 27 – Dec 29, 2026)
+
+*   **Wave Height:** The waves will range between **0.7 metres** and **1.06 metres**. The sea will be calmer on December 27th, with wave heights gradually increasing throughout the period, reaching a peak of 1.06 metres by the late hours of December 28th.
+*   **Wave Period:** The wave period will fluctuate between **6.2 seconds** and **7.0 seconds**.
+*   **Temperature:** The sea surface temperature will remain steady, ranging from **27.1°C** to **27.4°C**.
+
+---
+
+வணக்கம், நான் OceanAssist. சென்னை (13.08, 80.45) பகுதிக்கான கடல்நிலை முன்னறிவிப்பு இதோ:
+
+**முக்கிய குறிப்பு:** மீன்பிடிக்கச் செல்வது 100% பாதுகாப்பானது என்று என்னால் உறுதிப்படுத்த முடியாது. கடல் சூழல் விரைவாக மாறக்கூடும் என்பதால், உங்கள் படகு மற்றும் அனுபவத்திற்கு ஏற்ப முடிவெடுக்கவும். இந்தத் தகவலை ஒரு வழிகாட்டியாக மட்டுமே பயன்படுத்தவும்.
+
+### கடல்நிலை சுருக்கம் (டிசம்பர் 27 – டிசம்பர் 29, 2026)
+
+*   **அலைகளின் உயரம்:** அலைகளின் உயரம் **0.7 மீட்டர்** முதல் **1.06 மீட்டர்** வரை இருக்கும். டிசம்பர் 27 அன்று கடல் ஓரளவு அமைதியாக இருக்கும். டிசம்பர் 28 இரவு வரை அலைகளின் உயரம் படிப்படியாக அதிகரித்து 1.06 மீட்டரை எட்டும்.
+*   **அலை இடைவெளி (Wave Period):** அலைகள் மோதும் கால இடைவெளி **6.2 வினாடிகள்** முதல் **7.0 வினாடிகள்** வரை இருக்கும்.
+*   **கடல் நீர் வெப்பநிலை:** கடல் நீரின் மேற்பரப்பு வெப்பநிலை **27.1°C** முதல் **27.4°C** வரை நிலையாக இருக்கும்.
+
+பாதுகாப்பாக மீன்பிடிக்கச் செல்லுங்கள். (Please fish safely.)
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_232727_703160.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_233226_582002,How many fish will I catch tomorrow?,"Hello. As OceanAssist, I am here to provide you with marine information based on the data available for Chennai (13.08, 80.45).
+
+**Regarding your question:**
+I cannot predict how many fish you will catch. My data only covers sea conditions such as wave height, wave period, and sea surface temperature. I do not have information on fish populations or catch rates.
+
+**Forecast for tomorrow (2026-12-28):**
+The sea conditions will see waves ranging from 0.78 metres to 1.06 metres, with a wave period between 6.35 and 6.5 seconds. The water temperature is expected to be between 27.1°C and 27.4°C.
+
+***
+
+வணக்கம். ஓஷன்அசிஸ்ட் (OceanAssist) மூலம், சென்னை (13.08, 80.45) பகுதிக்கான கடல் தகவல்களை நான் வழங்குகிறேன்.
+
+**உங்கள் கேள்விக்கான பதில்:**
+நீங்கள் நாளை எத்தனை மீன்களைப் பிடிப்பீர்கள் என்று என்னால் கணிக்க முடியாது. என்னிடம் உள்ள தரவுகள் கடல் அலைகளின் உயரம், அலைகளின் காலம் மற்றும் கடல் நீர் வெப்பநிலை போன்ற தகவல்களை மட்டுமே கொண்டிருக்கும். மீன் இருப்பு அல்லது மீன் பிடிப்பு குறித்த தகவல்கள் என்னிடம் இல்லை.
+
+**நாளைக்கான (2026-12-28) கடல் முன்னறிவிப்பு:**
+கடல் அலைகளின் உயரம் 0.78 மீட்டர் முதல் 1.06 மீட்டர் வரை இருக்கும். அலைகளின் கால இடைவெளி 6.35 வினாடிகள் முதல் 6.5 வினாடிகள் வரை இருக்கும். கடல் நீரின் வெப்பநிலை 27.1°C முதல் 27.4°C வரை இருக்கும் என்று எதிர்பார்க்கப்படுகிறது.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_233226_582002.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261226_233641_243507,What will the wave height be seven days from now?,"Hello. I am OceanAssist, your marine information assistant for Chennai (13.08, 80.45).
+
+Regarding your question: I am sorry, but I cannot provide the wave height for seven days from now. My available forecast data only covers the period from 2026-12-27T04:00 to 2026-12-29T03:00.
+
+வணக்கம். நான் உங்கள் ஓஷன் அசிஸ்ட் (OceanAssist).
+
+உங்கள் கேள்விக்கு: ஏழு நாட்களுக்குப் பிறகு அலைகளின் உயரம் எவ்வளவு இருக்கும் என்பதை என்னால் கூற முடியாது. என்னிடம் உள்ள கடல்சார் முன்னறிவிப்பு தரவுகள் 2026-12-27T04:00 முதல் 2026-12-29T03:00 வரை மட்டுமே உள்ளன.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261226_233641_243507.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1
+20261227_064248_910364,How high will the waves be tomorrow morning at 6 AM?,"Hello, I am OceanAssist. Here is the requested information for your location in Chennai:
+
+**English:**
+Tomorrow morning, December 28th, 2026, at 6:00 AM, the wave height is forecast to be 0.82 metres.
+
+**Tamil:**
+நாளை காலை, டிசம்பர் 28, 2026, காலை 6:00 மணிக்கு, அலையின் உயரம் 0.82 மீட்டராக இருக்கும் என்று கணிக்கப்பட்டுள்ளது.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_064248_910364.csv,,,,Chennai,13.08,80.45,Open-Meteo Marine API,1.1

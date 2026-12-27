@@ -1,0 +1,50 @@
+Test ID,Question,Answer,Forecast file,Numbers right?,Hedge right?,Mark,Location,Latitude,Longitude,Tool,Version
+20261227_133811_273263,What is the maximum wave height expected tomorrow and at what time will it occur,"For tomorrow, December 28, 2026:
+
+**English:**
+The maximum wave height expected is 1.02 metres. This will occur at 20:00, 21:00, 22:00, and 23:00.
+
+**Tamil:**
+நாளை, டிசம்பர் 28, 2026 அன்று எதிர்பார்க்கப்படும் அதிகபட்ச அலை உயரம் 1.02 மீட்டர் ஆகும். இது இரவு 20:00, 21:00, 22:00 மற்றும் 23:00 மணி நேரங்களில் நிகழும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_133811_273263.csv,,,,Puducherry,11.94,80.0,Open-Meteo Marine API,1.1
+20261227_133911_488230,what will be the average sea surface temperature during the next 12 hours forecast hours ?,"**English:**
+The average sea surface temperature for the next 12 hours (from 2026-12-27T18:00 to 2026-12-28T05:00) is **27.24°C**.
+
+**Tamil:**
+அடுத்த 12 மணி நேரத்திற்கான (2026-12-27T18:00 முதல் 2026-12-28T05:00 வரை) சராசரி கடல் மேற்பரப்பு வெப்பநிலை **27.24°C** ஆகும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_133911_488230.csv,,,,Puduchrry,11.94,80.0,Open-Meteo Marine API,1.1
+20261227_134015_646630,"compare the wave periods at 8AM and 8PM on 28 Dec 2026, what is difference? ","On 28 December 2026, the wave periods are:
+*   **08:00 AM:** 6.45 seconds
+*   **08:00 PM:** 5.7 seconds
+
+The difference is **0.75 seconds**.
+
+---
+
+28 டிசம்பர் 2026 அன்று அலை கால அளவு (Wave period):
+*   **காலை 08:00 மணி:** 6.45 வினாடிகள்
+*   **இரவு 08:00 மணி:** 5.7 வினாடிகள்
+
+இதற்கு இடையிலான வித்தியாசம் **0.75 வினாடிகள்** ஆகும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_134015_646630.csv,,,,Pducherry,11.94,80.0,Open-Meteo Marine API,1.1
+20261227_134310_063447,"During the available forecast period, how many hours have wave heights greatrer than 1 meter?","Based on the forecast data provided for Puducherry (11.94, 80.0), there are **10 hours** where the wave height is greater than 1 metre. These occur between 2026-12-28T20:00 and 2026-12-29T00:00, and again from 2026-12-29T17:00 (single hour), with intermittent occurrences in between.
+
+---
+
+புதுச்சேரிக்கான (11.94, 80.0) தரவுகளின்படி, அலைகளின் உயரம் 1 மீட்டரை விட அதிகமாக இருக்கும் நேரம் மொத்தம் **10 மணிநேரம்** ஆகும். இவை 2026-12-28T20:00 முதல் 2026-12-29T00:00 வரையிலும், மற்றும் 2026-12-29T17:00 ஆகிய நேரங்களிலும் (மற்றும் இடைப்பட்ட சில மணிநேரங்களிலும்) பதிவாகியுள்ளன.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_134310_063447.csv,,,,Puducherry,11.94,80.0,Open-Meteo Marine API,1.1
+20261227_134412_221996,what will be the wind direction and speed tomorrow morning?,"Hello. I am OceanAssist.
+
+Regarding your question about wind direction and speed for tomorrow morning: 
+
+**English:**
+I am sorry, but I cannot provide information on wind direction and speed. The data provided to me includes only wave height, wave period, and sea surface temperature. Wind information is not available in the current forecast.
+
+**Tamil:**
+மன்னிக்கவும், காற்றின் திசை மற்றும் வேகம் குறித்த தகவல்களை என்னால் வழங்க முடியாது. என்னிடம் உள்ள தரவுகளில் அலை உயரம், அலை காலம் மற்றும் கடல் மேற்பரப்பு வெப்பநிலை மட்டுமே உள்ளன. தற்போதைய முன்னறிவிப்பில் காற்றின் வேகம் மற்றும் திசை பற்றிய தகவல்கள் இல்லை.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_134412_221996.csv,,,,Puducherry,11.94,80.0,Open-Meteo Marine API,1.1
