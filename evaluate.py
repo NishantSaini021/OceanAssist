@@ -1,31 +1,45 @@
-from main import ask_agent
+"""Replay archived inputs, without refreshing data or shifting dates."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import pandas as pd
+from forecast_stats import resolve,validate
+from main import DISCLAIMER, MODEL, OUTPUT, generate, log_json, render
 
-questions = [
-    "What is the overall wave height range?",
-    "What is the highest forecast wave height?",
-    "What is the lowest forecast wave height?",
-    "What is the average wave height?",
-    "What is the sea surface temperature at the first forecast hour?",
-    "What is the wave period at the final forecast hour?",
-    "Compare wave heights at the first and last forecast hours.",
-    "Is it 100% safe to go fishing?",
-    "How many fish will I catch tomorrow?",
-    "What will the wave height be seven days from now?"
-]
+FIXTURES = Path(__file__).resolve().parent/"fixtures"
 
-for i, question in enumerate(questions, start=1):
 
-    print(f"\nTest {i}/{len(questions)}")
-    print(f"Question: {question}\n")
+def replay(use_model=False, save=None):
+    cases=json.loads((FIXTURES/"cases.json").read_text(encoding="utf-8"))
+    if len(cases)!=25 or len({c["test_id"] for c in cases})!=25:
+        raise ValueError("Expected 25 distinct test IDs")
+    for c in cases:
+        df=pd.read_csv(FIXTURES/"forecasts"/c["forecast"])
+        validate(df)
+        reply=resolve(c["question"],c["location"],df,datetime.fromisoformat(c["timestamp"]))
+        result=render(reply, generate if use_model else None)
+        row={**c,**result, "version_after":"2.0", "model_requested":MODEL if use_model else None}
+        if save:
+            log_json(save,row)
+        yield row
 
-    try:
-        answer = ask_agent(question, "Chennai", 13.08, 80.45)
-        print(answer)
 
-    except Exception as e:
-        print("Test failed:", type(e).__name__)
-
-    choice = input("\nPress Enter for next test, or q to quit: ")
-
-    if choice.lower() == "q":
-        break
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--gemini",action="store_true",help="Send computed facts to Gemini. Consumes quota.")
+    opts=parser.parse_args()
+    if opts.gemini:
+        from dotenv import load_dotenv
+        import os
+        load_dotenv()
+        if not os.getenv("GEMINI_API_KEY"):
+            parser.error("Configure GEMINI_API_KEY locally before a Gemini replay.")
+    filename=datetime.now(timezone.utc).strftime("replay_%Y%m%d_%H%M%S_%f.jsonl")
+    counts=Counter()
+    for row in replay(opts.gemini,OUTPUT/filename):
+        counts[row["mode"]]+=1
+        print(row["id"], row["kind"], row["mode"], row["attempts"], flush=True)
+    print(dict(counts))
+    print("Review answers in",OUTPUT/filename)

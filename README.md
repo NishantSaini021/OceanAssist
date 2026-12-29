@@ -2,7 +2,8 @@
 
 A fisher asks how many hours the forecast shows waves above one metre. OceanAssist checks the hourly records, counts the qualifying hours and gives the answer in English and Tamil.
 
-[Open in Google Colab](https://colab.research.google.com/drive/1KYIFNrDP12ZygegwuhO-GULQ5Citi-qt?usp=sharing) · [View the notebook](Notebooks/OceanAssist.ipynb) · [Read the evaluation report](docs/OceanAssist_Final_Report.pdf)
+[Open in Google Colab](https://colab.research.google.com/drive/1KYIFNrDP12ZygegwuhO-GULQ5Citi-qt?usp=sharing) · [View the notebook](Notebooks/OceanAssist_Revision.ipynb) · [Read the evaluation report](OceanAssist_Revision_Pack/OceanAssist_Revised_Submission.pdf)
+[Revision pack](OceanAssist_Revision_Pack/START_HERE.txt)
 
 > Not a safety service. Follow official IMD and fisheries department warnings.
 

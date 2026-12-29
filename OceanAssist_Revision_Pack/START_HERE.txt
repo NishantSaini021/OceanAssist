@@ -1,0 +1,33 @@
+OceanAssist | OfEd Brief 1 | 29 December 2026
+Nishant Saini, Government Engineering College Ajmer
+
+For OfEd
+
+Use the text in OceanAssist_OfEd_Revision.txt under the matching headings. It includes the 48 hourly rows, the ten original questions with short answers and marks, and the two most serious failures. The optional wind tool was omitted.
+
+Attach OceanAssist_Revised_Submission.pdf. Pages 1 to 4 address the feedback, pages 5 to 9 contain the forecast and full original answers, and pages 10 to 26 show the notebook. The only folded code is a long compressed block of data. The PDF links to the original 27 December Colab run for provenance.
+
+OceanAssist_Revision.ipynb contains the new executable version. Open it in VS Code with your OceanAssist .venv kernel or upload a copy to Colab. Choose Run All. The default uses only Python and pandas. For a fresh forecast, choose one of three points and enable RUN_LIVE in section 8. For optional Gemini wording, set USE_GEMINI to True and use a private Colab Secret or environment variable. Keep credentials out of all shared files. If you update your OfEd evidence link, use the revised notebook with viewer access and test that link.
+
+A mentor change and resubmission are separate actions on OfEd. This package does not change the portal. Confirm the mentor and college email before handing the work in again.
+
+Checking the results in VS Code
+
+Extract the ZIP to a new folder. Open the extracted folder that contains this note. Choose your existing OceanAssist Python interpreter and create a new terminal with the environment activated. These commands use Python 3.11 or later and pandas. They need neither an API key nor a connection.
+
+    python evidence/check_locations.py
+    Set-Location .\evidence\revised
+    python -m unittest -v
+
+The first command regenerates evidence/Location_checks.csv from the bundled archives. The second changes folder. The third runs the seven regression tests. Use ordinary Python with assertions enabled.
+
+How the evidence fits together
+
+- Scores_25.csv gives all 25 IDs, the original and revised content marks, warning checks, original and replay answers, and a reason for each original mark. Use 9/10 plus 9/15 for the original 18/25, and 10/10 plus 15/15 for the revised 25/25. The warning was scored separately. The alternative first-row convention on PDF page 2 is a sensitivity check.
+- Stage2.csv links 15 participant questions to saved files. Three consenting people each used five prepared questions. The raw first log starts immediately with data. Minor location spelling variations remain in the source material. Numeric coordinates identify the requested point.
+- Location_checks.csv lists original and revised request checks and compares the revised text with a Chennai substitution. The script tests the archived implementations by intercepting the outgoing request and supplying the corresponding saved table in place of a network reply. A stub captures the original Gemini prompt. The revised model stub returns the local text. No new model behavior is measured.
+- The recorded Gemini-assisted JSONL is from 27 December. It records 14 unchanged generated replies, two local fallbacks, and nine local refusals. The 25 forecast files contain five distinct tables. The three participant tables cover the same hours. The other two tables are earlier self-test windows. File fingerprints in the location check use CSV text normalized by pandas with LF endings.
+- The test verifies logged inputs, code paths and answer differences. No independent claim about returned grid cells or conditions at sea is possible. The new notebook stores the returned API response with the request on future live runs.
+- exploratory_results.json is the separate 9/12 non-blind check. These questions are outside the 25. The first threshold crossing was incorrectly answered. Two other questions triggered clarification. These limitations remain in the archived implementation.
+
+The original and revised Python folders preserve the tested code. Run the check script from the extracted package. No changes to a local Git checkout, existing Colab link or public GitHub repository are needed to reproduce these results.

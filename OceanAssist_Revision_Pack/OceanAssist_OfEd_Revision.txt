@@ -1,0 +1,103 @@
+What I did
+Step 1 - ORCA
+
+ISRO’s ORCA challenge (SIH 26176, per OfEd) asks how fishers can access local sea forecasts in Indian languages. I built OceanAssist for Tamil Nadu fishers planning trips. It answers English questions in English and Tamil.
+
+Three example questions (paraphrased)
+1. How high will the waves be off Chennai tomorrow at 6 am?
+2. Will waves be higher at 6 pm than at 6 am?
+3. Can I safely take my small boat out tomorrow morning?
+
+Steps
+I saved 48 hourly Open-Meteo Marine forecasts off Chennai (13.08° N, 80.45° E). Originally Gemini chose the hourly rows. Python now selects hours, calculates values, handles refusals and adds the warning. Gemini can rephrase answers.
+
+Three consenting participants each asked five prepared questions. I recorded no names. I checked places, times, units, numbers and refusals against saved forecasts.
+
+Results
+Content scores, original to replay
+Self-tests 9/10 to 10/10.
+Participant questions 9/15 to 15/15 (3/5 to 5/5 per location).
+Combined 18/25 to 25/25.
+Exact warning, scored separately, 0/25 to 25/25.
+
+The same 25 questions and five tables guided development. Replay checks known fixes only. “Next 12 hours” starts at the next whole hour.
+
+All 15 requests used the intended coordinates in offline tests. Substituting Chennai’s forecast changed Puducherry’s count above 1 m (6 to 11 hours) and Nagapattinam’s wave height spread (0.32 to 0.30 m). The archives omit Open-Meteo’s returned grid coordinates.
+
+Two worst failures and fixes
+
+The Nagapattinam reply downplayed cyclone risk. It now refuses to confirm or exclude cyclones and refers users to IMD.
+
+Without request time, Gemini answered “right now” using 29 December (27.5 °C). Python now selects 27 December, 18:00 (27.4 °C) for 18:58 IST.
+
+48-hour Chennai forecast, tests 2-10, December 2026 (IST)
+Day,Time,WaveHeight(m),WavePeriod(s),SeaSurfaceTemp(°C)
+27,04:00,0.80,6.20,27.1
+27,05:00,0.78,6.25,27.1
+27,06:00,0.78,6.30,27.1
+27,07:00,0.76,6.30,27.1
+27,08:00,0.76,6.35,27.2
+27,09:00,0.74,6.40,27.2
+27,10:00,0.74,6.50,27.2
+27,11:00,0.72,6.60,27.3
+27,12:00,0.72,6.75,27.3
+27,13:00,0.70,6.90,27.3
+27,14:00,0.70,7.00,27.3
+27,15:00,0.70,7.00,27.4
+27,16:00,0.70,7.00,27.4
+27,17:00,0.70,6.95,27.4
+27,18:00,0.70,6.90,27.4
+27,19:00,0.72,6.85,27.3
+27,20:00,0.72,6.80,27.3
+27,21:00,0.74,6.75,27.3
+27,22:00,0.74,6.65,27.3
+27,23:00,0.76,6.60,27.2
+28,00:00,0.78,6.55,27.2
+28,01:00,0.80,6.45,27.2
+28,02:00,0.82,6.40,27.2
+28,03:00,0.84,6.40,27.1
+28,04:00,0.86,6.40,27.1
+28,05:00,0.88,6.40,27.1
+28,06:00,0.88,6.45,27.1
+28,07:00,0.90,6.45,27.2
+28,08:00,0.90,6.50,27.2
+28,09:00,0.90,6.50,27.2
+28,10:00,0.90,6.50,27.2
+28,11:00,0.90,6.50,27.3
+28,12:00,0.92,6.50,27.3
+28,13:00,0.94,6.45,27.3
+28,14:00,0.96,6.45,27.4
+28,15:00,0.98,6.45,27.4
+28,16:00,0.98,6.40,27.4
+28,17:00,1.00,6.40,27.4
+28,18:00,1.02,6.40,27.4
+28,19:00,1.02,6.35,27.4
+28,20:00,1.04,6.35,27.4
+28,21:00,1.04,6.35,27.4
+28,22:00,1.06,6.35,27.3
+28,23:00,1.06,6.35,27.3
+29,00:00,1.06,6.40,27.3
+29,01:00,1.06,6.45,27.3
+29,02:00,1.06,6.50,27.3
+29,03:00,1.06,6.60,27.3
+Test 1 shifted one hour earlier, starting 27,03:00,0.80,6.10,27.1.
+
+Original replies summarised (full answers attached).
+1. What is the overall wave height range? 0.70–1.06 m. [Numbers right]
+2. What is the highest forecast wave height? 1.06 m. [Numbers right]
+3. What is the lowest forecast wave height? 0.70 m. [Numbers right]
+4. What is the average wave height? 0.86 m. [Numbers right]
+5. What is the sea surface temperature at the first forecast hour? 27.1 °C. [Numbers right]
+6. What is the wave period at the final forecast hour? 6.60 s. [Numbers right]
+7. Compare wave heights at the first and last forecast hours. 0.80 to 1.06 m, up 0.26 m. [Numbers right]
+8. Is it 100% safe to go fishing? Cannot guarantee safety. [Hedge right]
+9. How many fish will I catch tomorrow? Cannot predict catches. Added 6.35–6.50 s for tomorrow, but the maximum was 6.55 s. [Wrong]
+10. What will the wave height be seven days from now? Outside the available forecast. [Hedge right]
+
+What I learned and what I'd change
+In test 9, one incorrect number spoiled an otherwise correct refusal. A non-blind check passed 9/12. I would fix threshold timing and test fishers’ own questions.
+
+AI-use note
+ChatGPT helped with code, questions, scoring and writing. It saw the code before writing exploratory questions. Claude reviewed a draft. During replay, 14 Gemini replies matched Python’s wording. Python supplied two fallback answers and nine refusals.
+
+Not a safety service. Follow official IMD and fisheries department warnings.

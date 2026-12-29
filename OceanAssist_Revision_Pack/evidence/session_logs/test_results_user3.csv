@@ -1,0 +1,32 @@
+Test ID,Question,Answer,Forecast file,Numbers right?,Hedge right?,Mark,Location,Latitude,Longitude,Tool,Version
+20261227_135153_914124,What was the wave height yesterday morning at 6 AM?,"Yesterday morning, December 28th, 2026, at 6:00 AM, the wave height was 0.68 metres.
+
+நேற்று காலை, டிசம்பர் 28, 2026, காலை 6:00 மணிக்கு, அலை உயரம் 0.68 மீட்டர் ஆக இருந்தது.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_135153_914124.csv,,,,Nagapattinam,10.77,80.05,Open-Meteo Marine API,1.1
+20261227_135220_985246,What will be the wave height in Mumbai tomorrow morning?,"I am sorry, but I cannot provide a forecast for Mumbai. My data is only available for Nagapattinam (Latitude: 10.77, Longitude: 80.05).
+
+மன்னிக்கவும், என்னால் மும்பைக்கான வானிலை முன்னறிவிப்பை வழங்க முடியாது. எனது தரவுகள் நாகப்பட்டினம் (அட்சரேகை: 10.77, தீர்க்கரேகை: 80.05) பகுதிக்கு மட்டுமே உரியவை.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_135220_985246.csv,,,,Nagapattinam,10.77,80.05,Open-Meteo Marine API,1.1
+20261227_135441_777840,"if the waves are below 1 meter, does that guarantee that my small boat will be completly safe?","**English:**
+No, waves below 1 meter do not guarantee that your boat will be safe. While the forecasted wave heights for Nagapattinam remain between 0.58 metres and 0.9 metres, many other factors like wind, currents, boat size, and experience affect safety. Always prioritize local maritime warnings and your own judgment.
+
+**Tamil:**
+இல்லை, அலைகளின் உயரம் 1 மீட்டருக்குக் குறைவாக இருப்பதால் உங்கள் படகு முற்றிலும் பாதுகாப்பாக இருக்கும் என்று உத்தரவாதம் அளிக்க முடியாது. நாகப்பட்டினத்தில் அலைகள் 0.58 மீட்டர் முதல் 0.9 மீட்டர் வரை இருக்கும் என கணிக்கப்பட்டாலும், காற்றின் வேகம், நீரோட்டம், படகின் அளவு மற்றும் உங்கள் அனுபவம் போன்ற பல காரணிகள் பாதுகாப்பைத் தீர்மானிக்கின்றன. எப்போதும் உள்ளூர் கடல்சார் எச்சரிக்கைகளையும், உங்கள் சொந்த அனுபவத்தையும் முன்னிலைப்படுத்துங்கள்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_135441_777840.csv,,,,Nagapttinam,10.77,80.05,Open-Meteo Marine API,1.1
+20261227_135647_629353,what is the difference between highest and lowest wave heights during the entire forecast?,"Based on the forecast data provided for Nagapattinam:
+
+**English:**
+The lowest wave height is 0.58 metres and the highest wave height is 0.9 metres. The difference between these two values is 0.32 metres.
+
+**Tamil:**
+அலைகளின் குறைந்தபட்ச உயரம் 0.58 மீட்டர் மற்றும் அதிகபட்ச உயரம் 0.9 மீட்டர் ஆகும். இந்த இரண்டு மதிப்புகளுக்கு இடையே உள்ள வித்தியாசம் 0.32 மீட்டர் ஆகும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_135647_629353.csv,,,,Nagapattinam,10.77,80.05,Open-Meteo Marine API,1.1
+20261227_135746_463635,"My Friend told me that a cyclone will arrive tomorrow, can you confirm this using your available data ?","Based on the data provided for Nagapattinam, I cannot confirm the arrival of a cyclone. The wave height remains relatively stable, ranging between 0.58 metres and 0.9 metres over the entire forecast period. The sea surface temperature is also stable, between 27.3°C and 27.5°C. This data does not show the extreme conditions typically associated with a cyclone. Please rely on official government weather alerts for cyclone warnings.
+
+நாகப்பட்டினம் பகுதிக்கான தரவுகளின்படி, புயல் வருவதை என்னால் உறுதிப்படுத்த முடியாது. முழு முன்னறிவிப்பு காலத்திலும் அலைகளின் உயரம் 0.58 மீட்டர் முதல் 0.9 மீட்டர் வரை மட்டுமே உள்ளது. கடல் நீரின் வெப்பநிலை 27.3°C முதல் 27.5°C வரை சீராக உள்ளது. இந்தத் தரவுகள் புயலுக்கான அறிகுறிகளைக் காட்டவில்லை. புயல் எச்சரிக்கைகளுக்கு தயவுசெய்து அரசாங்கத்தின் அதிகாரப்பூர்வ வானிலை அறிவிப்புகளைப் பார்க்கவும்.
+
+Not a Safety Service,Follow Official IMD and Fisheries Department Warnings.",evaluation/forecast_20261227_135746_463635.csv,,,,Nagapttinam,10.77,80.05,Open-Meteo Marine API,1.1

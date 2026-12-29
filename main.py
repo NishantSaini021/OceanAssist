@@ -1,149 +1,122 @@
-import os
-import json
-import statistics
-import pandas as pd
-from forecast_stats import calculate_statistics
-from pathlib import Path
+"""OceanAssist 2.0. Run locally in VS Code. No key is required for offline replay."""
 from datetime import datetime, timezone
-from google.genai import errors
+from pathlib import Path
+import json
+import os
+import re
+import time
 
-from dotenv import load_dotenv
-from google import genai
+from forecast_stats import resolve, validate
 
-from marine_api import fetch_marine_data
+DISCLAIMER = "Not a safety service. Follow official IMD and fisheries department warnings."
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+OUTPUT = Path(__file__).resolve().parent/"runs"
+_client = None
 
-load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"timeout": 30000, "retry_options": {"attempts": 1}})
+def generate(prompt):
+    global _client
+    if _client is None:
+        from dotenv import load_dotenv
+        from google import genai
+        load_dotenv()
+        key = os.getenv("GEMINI_API_KEY")
+        if not key:
+            raise RuntimeError("No Gemini key")
+        _client = genai.Client(api_key=key, http_options={
+            "timeout": 30000, "retry_options": {"attempts": 1}})
+    return _client.models.generate_content(model=MODEL, contents=prompt).text
 
-DISCLAIMER = ("Not a Safety Service,"
-              "Follow Official IMD and Fisheries Department Warnings.")
+
+def transient(exc):
+    return (getattr(exc,"code",None) in (500,502,503,504)
+            or isinstance(exc,TimeoutError)
+            or type(exc).__name__ in ("ReadTimeout","ConnectTimeout","TimeoutException"))
+
+
+def render(reply, generator=None, pause=time.sleep):
+    """Only forecast facts can use Gemini. Refusals never depend on a model."""
+    attempts = []
+    mode = "local" if reply.factual else "guard"
+    en,ta = reply.en,reply.ta
+    if generator is not None and reply.factual:
+        mode = "local-fallback"
+        prompt = (
+            "Explain the following precomputed marine forecast in simple English and Tamil. "
+            "Return just a JSON object with keys en and ta (strings). "
+            "Keep every number in the same order and precision, signs, units m, s or °C, "
+            "and IST. Preserve the forecast qualifier, threshold, dates and times. "
+            "No new facts, advice or disclaimers.\n" +
+            json.dumps({"en":en, "ta":ta},ensure_ascii=False))
+        for attempt in range(2):
+            try:
+                raw = generator(prompt)
+                data = json.loads(re.sub(r"^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$", "", (raw or "").strip()))
+                a,b = data["en"],data["ta"]
+                if not (valid(a,en,False) and valid(b,ta,True)):
+                    raise ValueError("Unverified translation")
+                en,ta,mode = a,b,"gemini"
+                attempts.append("generated")
+                break
+            except Exception as err:
+                attempts.append(f"{type(err).__name__} {getattr(err,'code','')}".strip())
+                if attempt == 0 and transient(err):
+                    pause(1)
+                    continue
+                break
+    return {"kind":reply.kind,"mode":mode,"attempts":attempts,
+            "answer":f"English — {en}\n\nதமிழ் — {ta}\n\n{DISCLAIMER}"}
+
+
+def valid(text, original, tamil):
+    # This checks quantities, not semantic equivalence. Review generated text manually.
+    tokens = r"[+-]?\d+(?:\.\d+)?|°C|\b(?:m|s|IST)\b|[<>]"
+    if not isinstance(text,str) or len(text)>1000 or re.findall(tokens,text)!=re.findall(tokens,original):
+        return False
+    if re.search(r"saf(e|ety)|sail|depart|cyclone|warning|புறப்பட|பாதுகாப்ப|புயல்",text,re.I):
+        return False
+    return ("முன்னறிவிப்பு" in text if tamil else "forecast" in text.lower())
+
+
+def log_json(path, record):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open("a",encoding="utf-8") as handle:
+        handle.write(json.dumps(record,ensure_ascii=False)+"\n")
+
 
 def ask_agent(question, location, latitude, longitude):
-    df = fetch_marine_data(latitude, longitude)
-    statistics = calculate_statistics(df)
-    statistics_text = json.dumps(statistics, indent=2)
+    now = datetime.now(timezone.utc)
+    test_id = now.strftime("%Y%m%d_%H%M%S_%f")
+    record = dict(test_id=test_id,version="2.0",timestamp=now.isoformat(),question=question,
+                  location=location,lat=latitude,lon=longitude,tool="Open-Meteo Marine API",model=MODEL)
+    try:
+        if not location.strip() or not (-90<=latitude<=90 and -180<=longitude<=180):
+            raise ValueError("Invalid location")
+        from marine_api import fetch_marine_data
+        df = fetch_marine_data(latitude,longitude)
+        validate(df)
+        OUTPUT.mkdir(exist_ok=True)
+        path = OUTPUT/f"forecast_{test_id}.csv"
+        df.to_csv(path,index=False)
+        record["forecast"]=path.name
+        result = render(resolve(question,location,df,now),generate)
+        record.update(result)
+    except Exception as error:
+        record.update(mode="failed",error=type(error).__name__,
+                      answer="Forecast unavailable. Check your inputs and connection.\n"
+                             "முன்னறிவிப்பு கிடைக்கவில்லை. உள்ளீடுகளையும் இணைப்பையும் சரிபார்க்கவும்.\n\n"+DISCLAIMER)
+    log_json(OUTPUT/"live.jsonl",record)
+    return record["answer"]
 
-    Path("evaluation").mkdir(exist_ok=True)
-
-    test_id = datetime.now(timezone.utc).strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
-
-    forecast_file = f"evaluation/forecast_{test_id}.csv"
-
-    df.to_csv(forecast_file, index=False)
-    marine_data = df.to_csv(index=False)
-    prompt = f"""
-You are OceanAssist, an AI marine information
-assistant for fishers.
-
-Location: {location}
-Latitude: {latitude}
-Longitude: {longitude}
-Timezone: Asia/Kolkata
-
-Marine forecast data:
-{marine_data}
-
-Fisher's question:
-{question}
-
-Verified statistics for the entire forecast period:
-
-{statistics_text}
-
-Use these statistics for questions about the overall
-forecast period. For specific dates or times, refer
-to the corresponding hourly forecast records.
-
-Rules:
-1. Answer forecast questions using only the supplied data.
-2. Quote accurate numbers, dates, times and units.
-3. Wave height is measured in metres.
-4. Wave period is measured in seconds.
-5. Temperature is measured in Celsius.
-6. Respond in both English and Tamil.
-7. Use simple language suitable for fishers.
-8. Never guarantee safety or predict fish catches.
-9. Admit uncertainty when information is missing.
-10. Only answer for the supplied offshore coordinates.
-    Do not use this forecast for other locations.
-11. Reject questions outside the available forecast period.
-12. Do not recommend sailing routes or departures
-    based on this limited data.
-13. Interpret today and tomorrow relative to the first
-    forecast timestamp in the supplied data.
-14. Treat missing or null forecast values as unavailable.
-    Never invent replacement values.
-15. Preserve the precision of supplied numerical values.
-16. Do not add unrelated forecast information.
-17. When refusing an unsupported question, briefly explain
-    why the necessary information is unavailable.
-18. Never encourage departure or suggest that sea conditions
-    are safe for fishing.
-19. Keep both English and Tamil answers concise.
-"""
-
-    response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
-        contents=prompt
-    )
-    answer = f"{response.text}\n\n{DISCLAIMER}"
-
-    record = pd.DataFrame([{
-        "Test ID": test_id,
-        "Question": question,
-        "Answer": answer,
-        "Forecast file": forecast_file,
-        "Numbers right?": "",
-        "Hedge right?": "",
-        "Mark": "",
-        "Location": location,
-        "Latitude": latitude,
-        "Longitude": longitude,
-        "Tool": "Open-Meteo Marine API",
-        "Version": "1.1",
-    }])
-
-    log_file = Path("evaluation/test_results_user3.csv")
-
-    record.to_csv(
-        log_file,
-        mode="a",
-        header=not log_file.exists(),
-        index=False
-    )
-
-    return answer
 
 if __name__ == "__main__":
-
-    print("Welcome to OceanAssist")
-
-    location = input("Enter marine location: ")
-
-    latitude = float(input("Enter latitude: "))
-    longitude = float(input("Enter longitude: "))
-
-    if not (-90 <= latitude <= 90):
-        raise ValueError("Invalid latitude")
-
-    if not (-180 <= longitude <= 180):
-        raise ValueError("Invalid longitude")
-
-    question = input("Ask OceanAssist: ")
-
+    print("OceanAssist • Enter an offshore point. Check that the name and coordinates match.")
+    place = input("Location: ")
     try:
-        answer = ask_agent(question, location, latitude, longitude)
-    except errors.ServerError as e:
-        print("Gemini server error:", e.code)
-        print("The AI service is temporarily unavailable.")
-        print(DISCLAIMER)
-    except errors.ClientError as e:
-        print("Gemini request error:", e.code)
-        print(DISCLAIMER)
-    
+        lat = float(input("Latitude: "))
+        lon = float(input("Longitude: "))
+        answer = ask_agent(input("Question in English: "),place,lat,lon)
+    except ValueError:
+        print("Enter numeric coordinates.",DISCLAIMER,sep="\n")
     else:
-        print("\nOceanAssist Response:\n")
         print(answer)
